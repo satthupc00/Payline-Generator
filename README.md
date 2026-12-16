@@ -29,6 +29,14 @@ GitHub token có quyền ghi vào repo **Spine_Preview** (cách tạo token: xem
 README của Spine Preview). Token được lưu riêng cho từng app, nên ở app này
 cần đăng nhập Admin một lần nữa.
 
+### Giới hạn số máy (dùng chung với Mondiro Toolbox)
+
+Mỗi key có thể đặt **số máy tối đa** (bảng Admin → ô **Số máy** khi tạo key, hoặc **Quản lý máy** ở dòng của key).
+Máy được nhận diện bằng mã máy Windows (đã băm, không gửi mã gốc ra ngoài), và danh sách máy dùng chung với
+Spine Preview / Mondiro Toolbox: 1 máy chỉ tính **1 chỗ** dù đăng nhập từ app nào. Máy vượt số cho phép sẽ bị
+khóa với thông báo "Key này đã dùng đủ N máy". Trong **Quản lý máy** có thể xem máy nào đang dùng, lần cuối
+dùng lúc nào, và **Gỡ** máy cũ để nhường chỗ.
+
 ## 2 kiểu payline
 
 Tab ở cột phải chọn kiểu đang xem / chỉnh (cả 2 kiểu dùng chung lưới và danh sách Animations):

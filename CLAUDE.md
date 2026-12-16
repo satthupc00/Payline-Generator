@@ -18,6 +18,10 @@ Chủ repo (Mondiro) là artist, không phải lập trình viên. Trả lời b
 
 - Key dùng chung với Spine Preview: danh sách key nằm ở `access/keys.json` của repo `satthupc00/Spine_Preview`.
   Không đổi `REPO` trong `license.js` và không đổi tiền tố `spine-preview:` trong `hashKey`, nếu không key cũ sẽ hết dùng được.
+- Dùng chung bộ quản lý key theo số máy với Mondiro Toolbox / Spine Preview: `license.js` lấy từ repo
+  `satthupc00/mondiro_toolbox`. Giới hạn số máy (`maxDevices`) và danh sách máy nằm trên Firestore project
+  `spine-preview` (collection `spv_seats`). Không đổi muối `spv-device:` của mã máy, nếu đổi thì 1 máy sẽ bị
+  tính thành 2 chỗ. Sửa `license.js` ở đây thì nên sửa giống bên Toolbox.
 
 ## Bí mật
 

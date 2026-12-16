@@ -22,7 +22,8 @@ contextBridge.exposeInMainWorld('licenseAPI', {
   appVersion: ipcRenderer.sendSync('get-app-version'),
   invoke: (channel, ...args) => {
     const allowed = ['license-check', 'license-activate', 'admin-status', 'admin-login', 'admin-logout',
-      'admin-list', 'admin-add', 'admin-set-active', 'admin-remove', 'admin-regenerate', 'clipboard-write', 'check-latest', 'update-check'];
+      'admin-list', 'admin-add', 'admin-set-active', 'admin-remove', 'admin-regenerate', 'clipboard-write', 'check-latest', 'update-check',
+      'admin-set-max', 'admin-remove-device', 'admin-seats-on'];
     if (!allowed.includes(channel)) return Promise.reject(new Error('Kênh không hợp lệ: ' + channel));
     return ipcRenderer.invoke(channel, ...args);
   },
