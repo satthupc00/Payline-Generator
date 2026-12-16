@@ -9,6 +9,9 @@ Chủ repo (Mondiro) là artist, không phải lập trình viên. Trả lời b
 - Nội dung bảng thông báo cập nhật lấy từ `release-notes.md` (tiêu đề `# v<version>` + các dòng bên dưới).
   **Tự viết** ngắn gọn bằng tiếng Việt, dễ hiểu cho người dùng (không chép commit message), hoặc ghi `- Fix bugs`.
   Nếu Mondiro có đưa nội dung note thì ghi đúng nội dung đó.
+- Bản nào có thay đổi về **quyền sử dụng app, key, giới hạn số máy, quyền / mật khẩu Admin**, khóa app, đăng nhập
+  hay bảo mật nói chung thì phần đó chỉ ghi đúng 1 dòng `- Update Admin`, không ghi thêm chi tiết gì
+  (theo m-skill §6.1b). Nếu cùng bản có thay đổi khác thì các dòng đó vẫn ghi bình thường.
 - Đổi `version` (hoặc `release-notes.md`) rồi push lên `main` thì GitHub Actions sẽ tự build và phát hành.
   App đã cài sẽ tự cập nhật.
 - Nâng version bằng `npm version <x.y.z> --no-git-tag-version --ignore-scripts` (sửa cả `package-lock.json`
