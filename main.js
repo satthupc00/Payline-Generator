@@ -8,7 +8,9 @@ ipcMain.on('get-app-version', (e) => { e.returnValue = app.getVersion(); });
 
 // Must match build.appId so Windows groups the installed app under its own name, not "Electron".
 if (process.platform === 'win32') app.setAppUserModelId('com.mondiro.paylinegenerator');
-app.setName('Mondiro Payline Generator');
+// Giữ thư mục dữ liệu từ trước khi đổi tên app, để không mất key kích hoạt và cài đặt cũ (KEEP-OLD)
+app.setPath('userData', path.join(app.getPath('appData'), 'Mondiro Payline Generator')); // KEEP-OLD
+app.setName('M Payline Generator');
 
 const STATE_FILE = path.join(app.getPath('userData'), 'window-state.json');
 

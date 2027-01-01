@@ -1,4 +1,4 @@
-# Payline Generator
+# M Payline Generator
 
 Standalone Electron app: click cells on a slot-game grid to draw a payline,
 auto-generates a smooth curve, deforms a flipbook mesh along it (hose-rig
@@ -78,7 +78,7 @@ Trên máy đã cài app, ảnh mẫu nằm ở:
 
 ## Lưu / mở file làm việc (.payline)
 
-Tên file đang làm hiện ngay sau tiêu đề app: "Mondiro Payline Generator - New_Payline".
+Tên file đang làm hiện ngay sau tiêu đề app: "M Payline Generator - New_Payline".
 Dấu `*` phía sau = có thay đổi chưa lưu. Các lệnh nằm trong menu **File** ở góc trên bên phải.
 
 - **Save File** (Ctrl+S): lưu. Lần đầu hỏi chỗ lưu và tên file; từ lần sau lưu đè lên file đang mở.

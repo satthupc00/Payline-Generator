@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // Access keys — who is allowed to use the app.
 //
-// Mondiro Payline Generator shares its key list with Spine Preview (and Spine Preview for Art,
+// M Payline Generator shares its key list with Spine Preview (and Spine Preview for Art,
 // Mondiro Toolbox): the list lives in access/keys.json in the (public) Spine_Preview repo, so one key
 // unlocks all the apps and revoking it locks all of them. Machine limits (maxDevices) and the machine id are shared too, so one computer
 // takes one seat no matter which app it signs in from. Every installed copy can read the list. Keys are stored there only as SHA-256 hashes, so reading the public file does not

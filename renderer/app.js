@@ -1165,14 +1165,14 @@ function markSaved() {
 }
 
 // File name in the left panel + window title; "●" = unsaved changes.
-// "Mondiro Payline Generator - <file>" + "*" while there are unsaved changes.
+// "M Payline Generator - <file>" + "*" while there are unsaved changes.
 function updateFileStatus() {
   const dirty = isDirty();
   el('projectName').textContent = displayName();
   el('projectName').title = currentFilePath || 'Chưa lưu';
   el('projectDirty').hidden = !dirty;
   window.paylineAPI.setDirty(dirty); // main process asks before closing with unsaved changes
-  document.title = `Mondiro Payline Generator - ${displayName()}${dirty ? '*' : ''}`;
+  document.title = `M Payline Generator - ${displayName()}${dirty ? '*' : ''}`;
   paintRanges();
 }
 
@@ -1853,7 +1853,7 @@ function spineBatText(baseNames) {
   const lines = [
     '@echo off',
     'setlocal',
-    'rem Mondiro Payline Generator - import json thanh file Spine (.spine)',
+    'rem M Payline Generator - import json thanh file Spine (.spine)',
     'rem Neu Spine cai o cho khac, sua dong "set SPINE=" ben duoi cho dung duong dan Spine.com',
     'set "SPINE=%ProgramFiles%\\Spine\\Spine.com"',
     'if not exist "%SPINE%" set "SPINE=%ProgramFiles(x86)%\\Spine\\Spine.com"',

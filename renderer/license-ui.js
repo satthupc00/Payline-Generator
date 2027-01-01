@@ -30,15 +30,7 @@
     verEl.innerHTML = `v${version}` + (latest ? ' <span class="latest">latest</span>' : '');
   };
   showVersion(false);
-  const refreshLatest = async () => {
-    try {
-      const latest = await call('check-latest');
-      if (latest !== null && !updateReady) showVersion(latest);
-    } catch (e) { /* keep the previous state */ }
-  };
   let updateReady = false;
-  refreshLatest();
-  setInterval(refreshLatest, 60 * 60 * 1000);
 
   // ---- lock screen ----
   const REASONS = {
@@ -56,7 +48,7 @@
   const keyForm = el('div', { class: 'lock-form', hidden: '' }, [keyInput, activateBtn, retryBtn]);
   const lockOverlay = el('div', { id: 'lock-overlay' }, [
     el('div', { class: 'lock-card' }, [
-      el('div', { class: 'lock-brand' }, [el('span', { class: 'brand-red', text: 'Mondiro' }), el('span', { class: 'brand-white', text: ' Payline Generator' })]),
+      el('div', { class: 'lock-brand' }, [el('span', { class: 'brand-red', text: 'M' }), el('span', { class: 'brand-white', text: ' Payline Generator' })]),
       el('div', { class: 'lock-sub', text: `Tạo payline animation & export Spine 3.7.94 · v${version}` }),
       lockMsg,
       keyForm
