@@ -242,3 +242,22 @@ ipcMain.handle('project:open', async () => {
     return { ok: false, error: 'File không đọc được: ' + (err.message || String(err)) };
   }
 });
+
+// Mất shortcut trong Start Menu thì tạo lại khi mở app, để gõ tên trong Start là tìm ra.
+// (Bộ cài không tạo lại shortcut khi cập nhật.) Chỉ chạy với bản đã cài, bỏ qua bản DEV / portable.
+require('electron').app.whenReady().then(() => {
+  const { app, shell } = require('electron'), fs = require('fs'), path = require('path');
+  if (process.platform !== 'win32' || !app.isPackaged) return;
+  try {
+    const dir = path.dirname(process.execPath), name = 'M Payline Generator.lnk';
+    if (!fs.readdirSync(dir).some(f => /^uninstall .*\.exe$/i.test(f))) return;
+    const menus = [app.getPath('appData'), process.env.ProgramData || 'C:\\ProgramData']
+      .map(d => path.join(d, 'Microsoft', 'Windows', 'Start Menu', 'Programs'));
+    const has = (d, deep) => {
+      try { return fs.readdirSync(d, { withFileTypes: true }).some(e => e.isDirectory() ? deep && has(path.join(d, e.name), false) : e.name.toLowerCase() === name.toLowerCase()); } catch { return false; }
+    };
+    if (menus.some(d => has(d, true))) return;
+    fs.mkdirSync(menus[0], { recursive: true });
+    shell.writeShortcutLink(path.join(menus[0], name), 'create', { target: process.execPath, cwd: dir, appUserModelId: 'com.mondiro.paylinegenerator' });
+  } catch (e) { console.error('start menu shortcut:', e); }
+});
